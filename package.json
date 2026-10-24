@@ -21,6 +21,7 @@
     "react-big-calendar": "^1.20.0",
     "react-dom": "19.2.8",
     "react-hot-toast": "^2.6.0",
+    "recharts": "^3.10.1",
     "resend": "^6.26.0"
   },
   "devDependencies": {

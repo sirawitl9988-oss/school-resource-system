@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { supabase } from '@/lib/supabaseClient'
 
 // Types Definition
@@ -790,6 +791,13 @@ export default function AdminDashboard() {
             >
               🔄 รีเฟรชข้อมูล
             </button>
+
+            <Link
+              href="/admin/stats"
+              className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium flex items-center gap-1.5"
+            >
+              📊 สถิติการใช้งาน
+            </Link>
 
             <button
               onClick={handleLogout}
