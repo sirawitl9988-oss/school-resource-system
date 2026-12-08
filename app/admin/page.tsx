@@ -568,6 +568,11 @@ export default function AdminDashboard() {
       const [bYear, bMonth] = item.booking_date.split('-').map(Number)
       return bYear === targetYear && bMonth === targetMonth
     })
+    // เรียงตามวันที่ใช้งาน (ต้นเดือน → สิ้นเดือน) ถ้าวันเดียวกันเรียงตามเวลาเริ่ม
+    .sort((x, y) =>
+      x.booking_date.localeCompare(y.booking_date) ||
+      (x.start_time || '').localeCompare(y.start_time || '')
+    )
   }
 
   const getReportTitle = () => {
