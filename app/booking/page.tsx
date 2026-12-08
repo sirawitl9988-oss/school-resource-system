@@ -302,7 +302,7 @@ export default function BookingPage() {
     }
 
     return (
-      <div className="absolute z-50 mt-1 bg-white border border-gray-200 rounded-2xl shadow-2xl p-4 w-72">
+      <div className="absolute z-50 mt-1 bg-white border border-gray-200 rounded-2xl shadow-2xl p-3 sm:p-4 w-72 max-w-[calc(100vw-3rem)]">
         <div className="flex justify-between items-center mb-3">
           <button
             type="button"
@@ -362,7 +362,7 @@ export default function BookingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 py-8 px-4">
+    <main className="min-h-dvh bg-gray-50 py-4 sm:py-8 px-3 sm:px-4">
       <div className="max-w-4xl mx-auto space-y-6">
         <Link
           href="/"
@@ -371,13 +371,13 @@ export default function BookingPage() {
           ← กลับสู่หน้าหลัก โรงเรียนอุตรดิตถ์
         </Link>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 md:p-8">
+        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-4 sm:p-6 md:p-8">
           <div className="flex items-center gap-3 mb-2">
             <span className="w-12 h-12 bg-gradient-to-tr from-blue-600 to-pink-500 rounded-xl flex items-center justify-center text-2xl shadow-md shadow-pink-500/20 text-white">
               🏫
             </span>
             <div>
-              <h1 className="text-2xl font-bold text-gray-800">
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
                 แบบฟอร์มขอจองใช้งานห้อง (สำหรับครู/บุคลากร)
               </h1>
               <p className="text-xs text-gray-500">
@@ -458,7 +458,7 @@ export default function BookingPage() {
             <hr className="my-4 border-gray-100" />
 
             <div className="space-y-4">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
                 <label className="text-base font-bold text-gray-800">
                   รายการห้องที่ต้องการจอง *
                 </label>
@@ -480,7 +480,7 @@ export default function BookingPage() {
                 return (
                   <div
                     key={index}
-                    className="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-3 relative transition"
+                    className="p-3 sm:p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-3 relative transition"
                   >
                     <div className="flex justify-between items-center">
                       <span className="text-xs font-bold text-gray-600 bg-white px-2 py-1 border border-gray-200 rounded-md shadow-2xs">
@@ -518,9 +518,9 @@ export default function BookingPage() {
                       </select>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                       {/* ช่องเลือกวันที่แบบอิสระ */}
-                      <div className="relative">
+                      <div className="relative col-span-2 md:col-span-1">
                         <label className="block text-xs font-medium text-gray-700 mb-1">
                           วันที่ใช้งาน * (คลิกเลือกหลายวันอิสระ)
                         </label>

@@ -191,7 +191,7 @@ export default function BorrowPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 py-8 px-4">
+    <main className="min-h-dvh bg-gray-50 py-4 sm:py-8 px-3 sm:px-4">
       <div className="max-w-4xl mx-auto space-y-6">
         <Link
           href="/"
@@ -201,13 +201,13 @@ export default function BorrowPage() {
         </Link>
 
         {/* ฟอร์มขอยืมอุปกรณ์ */}
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 md:p-8">
+        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-4 sm:p-6 md:p-8">
           <div className="flex items-center gap-3 mb-2">
             <span className="w-12 h-12 bg-gradient-to-tr from-blue-600 to-pink-500 rounded-xl flex items-center justify-center text-2xl shadow-md shadow-pink-500/20 text-white">
               📦
             </span>
             <div>
-              <h1 className="text-2xl font-bold text-gray-800">
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
                 แบบฟอร์มขอยืมอุปกรณ์
               </h1>
               <p className="text-xs text-gray-500">
@@ -289,7 +289,7 @@ export default function BorrowPage() {
 
             {/* ส่วนเลือกอุปกรณ์พร้อมปุ่มเพิ่มรายการ */}
             <div className="space-y-3">
-              <div className="flex justify-between items-center">
+              <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
                 <label className="block text-sm font-medium text-gray-700">
                   รายการอุปกรณ์ที่ต้องการยืม *
                 </label>
@@ -307,8 +307,8 @@ export default function BorrowPage() {
                 const maxQty = selectedRes ? selectedRes.available_quantity : 999
 
                 return (
-                  <div key={index} className="flex gap-2 items-center bg-gray-50 p-3 rounded-xl border border-gray-200">
-                    <div className="flex-1">
+                  <div key={index} className="flex flex-wrap sm:flex-nowrap gap-2 items-center bg-gray-50 p-3 rounded-xl border border-gray-200">
+                    <div className="w-full sm:w-auto sm:flex-1 min-w-0">
                       <select
                         required
                         value={item.resource_id}
@@ -331,7 +331,7 @@ export default function BorrowPage() {
                       </select>
                     </div>
 
-                    <div className="w-32">
+                    <div className="flex-1 sm:flex-none sm:w-32">
                       <input
                         type="number"
                         min="1"
@@ -348,7 +348,7 @@ export default function BorrowPage() {
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(index)}
-                        className="bg-red-50 hover:bg-red-100 text-red-600 p-2.5 rounded-lg transition text-sm"
+                        className="shrink-0 bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2.5 rounded-lg transition text-sm"
                         title="ลบรายการนี้"
                       >
                         ❌

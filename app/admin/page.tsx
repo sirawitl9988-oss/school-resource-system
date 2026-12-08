@@ -747,10 +747,10 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 p-6 relative" lang="th">
+    <main className="min-h-dvh bg-gray-100 p-3 sm:p-6 relative" lang="th">
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 animate-bounce">
-          <div className="bg-white border-l-4 border-blue-600 shadow-2xl rounded-xl p-4 max-w-sm flex flex-col gap-2 border border-gray-100">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50">
+          <div className="bg-white border-l-4 border-blue-600 shadow-2xl rounded-xl p-4 w-full sm:max-w-sm flex flex-col gap-2 border border-gray-100">
             <div className="flex items-center justify-between">
               <span className="font-bold text-gray-800 text-sm flex items-center gap-1">
                 🔔 {notification.title}
@@ -781,14 +781,14 @@ export default function AdminDashboard() {
       {detailData && (
         <div className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4" onClick={() => setDetail(null)}>
           <div className="bg-white w-full max-w-lg max-h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="flex justify-between items-center px-6 py-4 border-b bg-gray-50">
-              <h3 className="font-bold text-lg text-gray-900">{detailData.title}</h3>
-              <button onClick={() => setDetail(null)} className="text-gray-500 hover:text-gray-800 font-bold text-lg">✕</button>
+            <div className="flex justify-between items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b bg-gray-50">
+              <h3 className="font-bold text-base sm:text-lg text-gray-900 truncate min-w-0">{detailData.title}</h3>
+              <button onClick={() => setDetail(null)} className="shrink-0 w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-800 font-bold text-lg">✕</button>
             </div>
-            <div className="p-6 overflow-y-auto space-y-3 text-sm text-gray-900">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-3 text-sm text-gray-900">
               {detailData.rows.map(([label, value]) => (
                 <div key={label} className="flex gap-3">
-                  <span className="w-28 shrink-0 font-semibold text-gray-500">{label}</span>
+                  <span className="w-24 sm:w-28 shrink-0 font-semibold text-gray-500">{label}</span>
                   <span className="flex-1 whitespace-pre-wrap break-words">{value || '-'}</span>
                 </div>
               ))}
@@ -806,19 +806,19 @@ export default function AdminDashboard() {
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
-            <div className="flex justify-between items-center px-6 py-4 border-b bg-gray-50">
-              <h3 className="font-bold text-lg text-gray-900">📄 ตัวอย่างเอกสารรายงานก่อนพิมพ์ / บันทึก PDF</h3>
+            <div className="flex justify-between items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b bg-gray-50">
+              <h3 className="font-bold text-base sm:text-lg text-gray-900 truncate min-w-0">📄 ตัวอย่างเอกสารรายงานก่อนพิมพ์ / บันทึก PDF</h3>
               <button
                 onClick={() => setShowPreviewModal(false)}
-                className="text-gray-500 hover:text-gray-800 font-bold text-lg"
+                className="shrink-0 w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-800 font-bold text-lg"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-8 overflow-y-auto bg-gray-100 flex-1">
+            <div className="p-3 sm:p-8 overflow-y-auto bg-gray-100 flex-1">
               <div 
-                className="bg-white p-8 shadow-md rounded-lg max-w-3xl mx-auto border border-gray-300 text-gray-900"
+                className="bg-white p-4 sm:p-8 shadow-md rounded-lg max-w-3xl mx-auto border border-gray-300 text-gray-900 overflow-x-auto"
                 style={{ fontFamily: "'Sarabun', sans-serif", lineHeight: 1.6 }}
               >
                 <div className="text-center mb-6">
@@ -827,7 +827,7 @@ export default function AdminDashboard() {
                   <p className="text-xs font-medium text-gray-700 mt-1" style={{ lineHeight: '1.4' }}>ระบบบริหารจัดการทรัพยากรโรงเรียน</p>
                 </div>
 
-                <table className="w-full border-collapse text-sm text-gray-900">
+                <table className="w-full min-w-[560px] border-collapse text-sm text-gray-900">
                   <thead>
                     <tr className="bg-gray-200 border border-gray-400 text-gray-900 font-bold">
                       <th className="border border-gray-400 p-2 text-center w-12 text-gray-900">ลำดับ</th>
@@ -863,7 +863,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 px-6 py-4 border-t bg-gray-50">
+            <div className="flex justify-end gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 border-t bg-gray-50">
               <button
                 onClick={() => setShowPreviewModal(false)}
                 className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition text-sm font-medium"
@@ -884,47 +884,47 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto bg-white rounded-xl shadow-md p-6">
+      <div className="max-w-7xl mx-auto bg-white rounded-xl shadow-md p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">ระบบจัดการผู้ดูแล (Admin Dashboard)</h1>
-            <p className="text-sm text-gray-500">จัดการการอนุมัติยืมอุปกรณ์ จองห้องประชุม และรายการแจ้งซ่อม</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-800">ระบบจัดการผู้ดูแล (Admin Dashboard)</h1>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1">จัดการการอนุมัติยืมอุปกรณ์ จองห้องประชุม และรายการแจ้งซ่อม</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
             {adminUser && (
-              <span className="text-sm font-medium text-gray-600 bg-gray-100 px-3 py-2 rounded-lg border border-gray-200">
-                👤 {adminUser.name} ({adminUser.username})
+              <span className="col-span-2 sm:col-span-1 truncate text-sm font-medium text-gray-600 bg-gray-100 px-3 py-2 rounded-lg border border-gray-200">
+                👤 {adminUser.name}{adminUser.username ? ` (${adminUser.username})` : ''}
               </span>
             )}
 
             <button
               onClick={fetchAllData}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition text-sm font-medium"
+              className="px-3 sm:px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition text-sm font-medium"
             >
               🔄 รีเฟรชข้อมูล
             </button>
 
             <Link
               href="/admin/stats"
-              className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium flex items-center gap-1.5"
+              className="px-3 sm:px-4 py-2 min-h-11 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium flex items-center justify-center gap-1.5"
             >
               📊 สถิติการใช้งาน
             </Link>
 
             <button
               onClick={handleLogout}
-              className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition text-sm font-medium"
+              className="col-span-2 sm:col-span-1 px-3 sm:px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition text-sm font-medium"
             >
               🚪 ออกจากระบบ
             </button>
           </div>
         </div>
 
-        <div className="flex border-b border-gray-200 mb-6 overflow-x-auto">
+        <div className="no-scrollbar flex border-b border-gray-200 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
           <button
             onClick={() => setActiveTab('borrow')}
-            className={`py-3 px-6 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
+            className={`shrink-0 py-3 px-4 sm:px-6 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
               activeTab === 'borrow'
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -935,7 +935,7 @@ export default function AdminDashboard() {
 
           <button
             onClick={() => setActiveTab('booking')}
-            className={`py-3 px-6 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
+            className={`shrink-0 py-3 px-4 sm:px-6 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
               activeTab === 'booking'
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -946,7 +946,7 @@ export default function AdminDashboard() {
 
           <button
             onClick={() => setActiveTab('maintenance')}
-            className={`py-3 px-6 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
+            className={`shrink-0 py-3 px-4 sm:px-6 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
               activeTab === 'maintenance'
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -981,7 +981,7 @@ export default function AdminDashboard() {
           <>
             {activeTab === 'borrow' && (
               <div>
-                <div className="flex flex-col sm:flex-row justify-between items-center bg-blue-50/60 border border-blue-100 p-4 rounded-xl mb-6 gap-3">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-blue-50/60 border border-blue-100 p-3 sm:p-4 rounded-xl mb-6 gap-3">
                   <div className="text-sm font-semibold text-blue-900">
                     📦 กรองรายการขอยืมอุปกรณ์ตามเดือนและปี
                   </div>
@@ -1045,7 +1045,7 @@ export default function AdminDashboard() {
                 {getFilteredBorrowRequests().length === 0 ? (
                   <div className="text-center py-10 text-gray-500">ยังไม่มีรายการขอยืมอุปกรณ์ตามเงื่อนไขที่เลือก</div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="table-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-gray-50 border-b text-sm font-semibold text-gray-600">
@@ -1148,7 +1148,7 @@ export default function AdminDashboard() {
 
             {activeTab === 'booking' && (
               <div>
-                <div className="flex flex-col sm:flex-row justify-between items-center bg-blue-50/60 border border-blue-100 p-4 rounded-xl mb-6 gap-3">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-blue-50/60 border border-blue-100 p-3 sm:p-4 rounded-xl mb-6 gap-3">
                   <div className="text-sm font-semibold text-blue-900">
                     📅 กรองหรือพิมพ์รายงานการจองห้อง
                   </div>
@@ -1219,7 +1219,7 @@ export default function AdminDashboard() {
                 {getFilteredBookingsForTable().length === 0 ? (
                   <div className="text-center py-10 text-gray-500">ไม่พบรายการขอจองห้องตามเงื่อนไขที่เลือก</div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="table-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-gray-50 border-b text-sm font-semibold text-gray-600">
@@ -1334,7 +1334,7 @@ export default function AdminDashboard() {
 
             {activeTab === 'maintenance' && (
               <div>
-                <div className="flex flex-col sm:flex-row justify-between items-center bg-blue-50/60 border border-blue-100 p-4 rounded-xl mb-6 gap-3">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-blue-50/60 border border-blue-100 p-3 sm:p-4 rounded-xl mb-6 gap-3">
                   <div className="text-sm font-semibold text-blue-900">
                     🛠️ กรองรายการแจ้งซ่อมตามเดือนและปี
                   </div>
@@ -1398,7 +1398,7 @@ export default function AdminDashboard() {
                 {getFilteredMaintenanceRequests().length === 0 ? (
                   <div className="text-center py-10 text-gray-500">ยังไม่มีรายการแจ้งซ่อมตามเงื่อนไขที่เลือก</div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="table-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-gray-50 border-b text-sm font-semibold text-gray-600">
@@ -1429,7 +1429,7 @@ export default function AdminDashboard() {
                             </td>
                             <td className="p-3">
                               <div className="font-semibold text-gray-900">{item.title}</div>
-                              <div className="text-xs text-gray-500 max-w-xs truncate" title={item.description}>
+                              <div className="text-xs text-gray-500 max-w-[220px] sm:max-w-xs truncate" title={item.description}>
                                 {item.description || 'ไม่มีรายละเอียดเพิ่มเติม'}
                               </div>
                             </td>

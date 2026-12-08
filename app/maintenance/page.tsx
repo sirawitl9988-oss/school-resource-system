@@ -240,7 +240,7 @@ ${itemsSummary}
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 py-8 px-4 flex justify-center items-center">
+    <main className="min-h-dvh bg-gray-50 py-4 sm:py-8 px-3 sm:px-4 flex justify-center items-start sm:items-center">
       <div className="max-w-xl w-full space-y-6">
         <Link
           href="/"
@@ -249,13 +249,13 @@ ${itemsSummary}
           ← กลับสู่หน้าหลัก โรงเรียนอุตรดิตถ์
         </Link>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 md:p-8">
+        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-4 sm:p-6 md:p-8">
           <div className="flex items-center gap-3 mb-2">
             <span className="w-12 h-12 bg-gradient-to-tr from-blue-600 to-pink-500 rounded-xl flex items-center justify-center text-2xl shadow-md shadow-pink-500/20 text-white">
               🛠️
             </span>
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-gray-800">
+              <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">
                 แจ้งซ่อม / แจ้งสิ่งของชำรุด
               </h1>
               <p className="text-xs text-gray-500">
@@ -292,7 +292,7 @@ ${itemsSummary}
             {reportType === 'EQUIPMENT' ? (
               /* ฟอร์มเปลี่ยน/ซ่อม อุปกรณ์ */
               <div className="space-y-4">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
                   <label className="block font-medium text-gray-700">รายการอุปกรณ์ที่ต้องการแจ้ง *</label>
                   <button
                     type="button"
@@ -304,7 +304,7 @@ ${itemsSummary}
                 </div>
 
                 {equipmentForm.items.map((item, idx) => (
-                  <div key={idx} className="space-y-3 bg-gray-50 p-4 rounded-xl border border-gray-200 relative">
+                  <div key={idx} className="space-y-3 bg-gray-50 p-3 sm:p-4 rounded-xl border border-gray-200 relative">
                     <div className="flex justify-between items-center">
                       <span className="text-xs font-bold text-pink-600">รายการที่ {idx + 1}</span>
                       {equipmentForm.items.length > 1 && (
@@ -318,8 +318,8 @@ ${itemsSummary}
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                      <div className="md:col-span-2">
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="col-span-2">
                         <label className="block text-xs font-medium text-gray-700 mb-1">เลือกอุปกรณ์ *</label>
                         <select
                           required
@@ -439,7 +439,7 @@ ${itemsSummary}
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
                     <label className="block font-medium text-gray-700">รายการสิ่งของที่ชำรุด *</label>
                     <button
                       type="button"
@@ -451,7 +451,7 @@ ${itemsSummary}
                   </div>
 
                   {roomForm.room_items.map((item, idx) => (
-                    <div key={idx} className="space-y-3 bg-gray-50 p-4 rounded-xl border border-gray-200 relative">
+                    <div key={idx} className="space-y-3 bg-gray-50 p-3 sm:p-4 rounded-xl border border-gray-200 relative">
                       <div className="flex justify-between items-center">
                         <span className="text-xs font-bold text-pink-600">รายการที่ {idx + 1}</span>
                         {roomForm.room_items.length > 1 && (
@@ -465,8 +465,8 @@ ${itemsSummary}
                         )}
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                        <div className="md:col-span-2">
+                      <div className="grid grid-cols-3 gap-2">
+                        <div className="col-span-2">
                           <label className="block text-xs font-medium text-gray-700 mb-1">ชื่อสิ่งของชำรุด *</label>
                           <input
                             type="text"
