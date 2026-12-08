@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabaseClient'
+import CalendarView from '@/components/CalendarView'
 
 // Types Definition
 interface Resource {
@@ -100,6 +101,8 @@ export default function AdminDashboard() {
     : `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`
 
   const [showPreviewModal, setShowPreviewModal] = useState(false)
+  const [showCalendar, setShowCalendar] = useState(false)
+  const [detail, setDetail] = useState<{ type: 'borrow' | 'booking' | 'maintenance'; id: number } | null>(null)
 
   const generateYearsList = () => {
     const currentYear = new Date().getFullYear()
@@ -285,6 +288,86 @@ export default function AdminDashboard() {
       supabase.removeChannel(channel)
     }
   }, [router, fetchAllData, fetchBorrowRequests, fetchBookingRequests, fetchMaintenanceRequests])
+
+  // กดแถวเพื่อดูรายละเอียด (ไม่ทำงานเมื่อกดปุ่ม ลิงก์ หรือช่องเลือกในแถว)
+  const openDetail = (e: { target: EventTarget }, type: 'borrow' | 'booking' | 'maintenance', id: number) => {
+    if ((e.target as HTMLElement).closest('button, a, select')) return
+    setDetail({ type, id })
+  }
+
+  const getDetail = (): { title: string; rows: [string, string | number | undefined][]; image?: string } | null => {
+    if (!detail) return null
+    const statusThai: Record<string, string> = {
+      PENDING: detail.type === 'maintenance' ? 'รอดำเนินการ' : 'รออนุมัติ',
+      APPROVED: 'อนุมัติแล้ว',
+      REJECTED: 'ปฏิเสธ',
+      CANCELLED: 'ยกเลิกแล้ว',
+      RETURNED: 'คืนแล้ว',
+      IN_PROGRESS: 'กำลังซ่อม',
+      FIXED: 'ซ่อมเสร็จแล้ว',
+      REPLACED: 'เปลี่ยนของใหม่',
+    }
+
+    if (detail.type === 'borrow') {
+      const r = borrowRequests.find((x) => x.id === detail.id)
+      if (!r) return null
+      return {
+        title: `📦 คำขอยืมอุปกรณ์ #${r.id}`,
+        rows: [
+          ['ผู้ขอยืม', r.requester_name],
+          ['ตำแหน่ง', r.position],
+          ['สังกัด', r.requester_department],
+          ['อีเมล', r.email || r.requester_email],
+          ['อุปกรณ์', r.resources?.name],
+          ['จำนวน', r.quantity],
+          ['วันที่ยืม', r.borrow_date],
+          ['กำหนดคืน', r.return_date],
+          ['วัตถุประสงค์', (r as BorrowRequest & { purpose?: string }).purpose],
+          ['ส่งคำขอเมื่อ', formatDateTime(r.created_at)],
+          ['สถานะ', statusThai[r.status] || r.status],
+        ],
+      }
+    }
+
+    if (detail.type === 'booking') {
+      const r = bookingRequests.find((x) => x.id === detail.id)
+      if (!r) return null
+      return {
+        title: `🏫 คำขอจองห้อง #${r.id}`,
+        rows: [
+          ['ผู้ขอจอง', r.requester_name],
+          ['ตำแหน่ง', r.position],
+          ['สังกัด', r.requester_department],
+          ['อีเมล', r.email || r.requester_email],
+          ['ห้อง', r.rooms?.name],
+          ['อาคาร', r.rooms?.building],
+          ['วันที่ใช้งาน', r.booking_date],
+          ['เวลา', `${r.start_time?.slice(0, 5)} - ${r.end_time?.slice(0, 5)} น.`],
+          ['วัตถุประสงค์', (r as BookingRequest & { purpose?: string }).purpose],
+          ['ส่งคำขอเมื่อ', formatDateTime(r.created_at)],
+          ['สถานะ', statusThai[r.status] || r.status],
+        ],
+      }
+    }
+
+    const r = maintenanceRequests.find((x) => x.id === detail.id)
+    if (!r) return null
+    return {
+      title: `🛠️ รายการแจ้งซ่อม #${r.id}`,
+      rows: [
+        ['ประเภท', r.type === 'EQUIPMENT' ? 'อุปกรณ์' : 'ของในห้อง'],
+        ['หัวข้อ', r.title],
+        ['รายละเอียด', r.description],
+        ['ผู้แจ้ง', r.reporter_name],
+        ['สังกัด', r.reporter_department],
+        ['แจ้งเมื่อ', formatDateTime(r.created_at)],
+        ['สถานะ', statusThai[r.status] || r.status],
+      ],
+      image: r.image_url,
+    }
+  }
+
+  const detailData = getDetail()
 
   const handleLogout = () => {
     if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
@@ -695,6 +778,31 @@ export default function AdminDashboard() {
         </div>
       )}
 
+      {detailData && (
+        <div className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4" onClick={() => setDetail(null)}>
+          <div className="bg-white w-full max-w-lg max-h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center px-6 py-4 border-b bg-gray-50">
+              <h3 className="font-bold text-lg text-gray-900">{detailData.title}</h3>
+              <button onClick={() => setDetail(null)} className="text-gray-500 hover:text-gray-800 font-bold text-lg">✕</button>
+            </div>
+            <div className="p-6 overflow-y-auto space-y-3 text-sm text-gray-900">
+              {detailData.rows.map(([label, value]) => (
+                <div key={label} className="flex gap-3">
+                  <span className="w-28 shrink-0 font-semibold text-gray-500">{label}</span>
+                  <span className="flex-1 whitespace-pre-wrap break-words">{value || '-'}</span>
+                </div>
+              ))}
+              {detailData.image && (
+                <a href={detailData.image} target="_blank" rel="noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={detailData.image} alt="รูปที่แจ้งซ่อม" className="w-full rounded-lg border" />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
@@ -848,6 +956,25 @@ export default function AdminDashboard() {
           </button>
         </div>
 
+        {activeTab !== 'maintenance' && (
+          <div className="mb-6">
+            <button
+              type="button"
+              onClick={() => setShowCalendar(!showCalendar)}
+              aria-expanded={showCalendar}
+              className="w-full flex justify-between items-center px-4 py-3 bg-white border border-blue-200 rounded-xl text-sm font-semibold text-blue-900 hover:bg-blue-50 transition"
+            >
+              <span>📅 ปฏิทิน{activeTab === 'borrow' ? 'การยืมอุปกรณ์' : 'การจองห้อง'}</span>
+              <span className="whitespace-nowrap">{showCalendar ? '▲ พับเก็บ' : '▼ กดเพื่อดู'}</span>
+            </button>
+            {showCalendar && (
+              <div className="mt-3 text-gray-800">
+                <CalendarView filterType={activeTab === 'borrow' ? 'BORROW' : 'BOOKING'} />
+              </div>
+            )}
+          </div>
+        )}
+
         {loading ? (
           <div className="text-center py-10 text-gray-500">กำลังโหลดข้อมูล...</div>
         ) : (
@@ -934,7 +1061,7 @@ export default function AdminDashboard() {
                       </thead>
                       <tbody className="divide-y text-sm text-gray-700">
                         {getFilteredBorrowRequests().map((item) => (
-                          <tr key={item.id} className="hover:bg-gray-50">
+                          <tr key={item.id} onClick={(e) => openDetail(e, 'borrow', item.id)} className="hover:bg-blue-50 cursor-pointer" title="กดเพื่อดูรายละเอียด">
                             <td className="p-3 font-mono text-gray-400">#{item.id}</td>
                             <td className="p-3">
                               <div className="font-semibold text-gray-800">{item.requester_name}</div>
@@ -1110,7 +1237,7 @@ export default function AdminDashboard() {
                           const expired = isBookingExpired(item.booking_date, item.end_time)
 
                           return (
-                            <tr key={item.id} className="hover:bg-gray-50">
+                            <tr key={item.id} onClick={(e) => openDetail(e, 'booking', item.id)} className="hover:bg-blue-50 cursor-pointer" title="กดเพื่อดูรายละเอียด">
                               <td className="p-3 font-mono text-gray-400">#{item.id}</td>
                               <td className="p-3">
                                 <div className="font-semibold text-gray-800">{item.requester_name}</div>
@@ -1287,7 +1414,7 @@ export default function AdminDashboard() {
                       </thead>
                       <tbody className="divide-y text-sm text-gray-700">
                         {getFilteredMaintenanceRequests().map((item) => (
-                          <tr key={item.id} className="hover:bg-gray-50">
+                          <tr key={item.id} onClick={(e) => openDetail(e, 'maintenance', item.id)} className="hover:bg-blue-50 cursor-pointer" title="กดเพื่อดูรายละเอียด">
                             <td className="p-3 font-mono text-gray-400">#{item.id}</td>
                             <td className="p-3">
                               <span

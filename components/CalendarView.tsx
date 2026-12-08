@@ -28,7 +28,7 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
   const [events, setEvents] = useState<CalendarEvent[]>([])
   const [loading, setLoading] = useState(true)
   const [currentDate, setCurrentDate] = useState(new Date())
-  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)
+  const [selectedDay, setSelectedDay] = useState<string | null>(null)
 
   const fetchEvents = useCallback(async () => {
     try {
@@ -127,7 +127,7 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
     fetchEvents()
 
     const channel = supabase
-      .channel('calendar-grid-realtime')
+      .channel(`calendar-grid-realtime-${Date.now()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'booking_requests' }, () => fetchEvents())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'borrow_requests' }, () => fetchEvents())
       .subscribe()
@@ -183,6 +183,16 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
     return weeks
   }, [year, month])
 
+  // รายการของวันที่กดเลือก: จองห้องก่อน (เรียงตามเวลา) แล้วตามด้วยการยืม
+  const selectedDayEvents = events
+    .filter((e) => selectedDay !== null && selectedDay >= e.startDate && selectedDay <= e.endDate)
+    .sort((a, b) => a.type.localeCompare(b.type) * -1 || a.timeText.localeCompare(b.timeText))
+
+  const formatThaiDate = (dateStr: string) => {
+    const [y, m, d] = dateStr.split('-').map(Number)
+    return `${d} ${monthNames[m - 1]} ${y + 543}`
+  }
+
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 select-none relative">
       {/* Header */}
@@ -194,7 +204,7 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
           {loading && <span className="text-xs text-gray-400">กำลังอัปเดต...</span>}
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={prevMonth} className="p-2 border rounded-lg hover:bg-gray-50 text-sm font-semibold">
+          <button onClick={prevMonth} className="p-2 border border-gray-400 rounded-lg bg-white text-gray-900 hover:bg-gray-100 text-sm font-semibold whitespace-nowrap">
             ← เดือนก่อน
           </button>
           <button
@@ -203,7 +213,7 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
           >
             วันนี้
           </button>
-          <button onClick={nextMonth} className="p-2 border rounded-lg hover:bg-gray-50 text-sm font-semibold">
+          <button onClick={nextMonth} className="p-2 border border-gray-400 rounded-lg bg-white text-gray-900 hover:bg-gray-100 text-sm font-semibold whitespace-nowrap">
             เดือนถัดไป →
           </button>
         </div>
@@ -232,7 +242,8 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
               return (
                 <div
                   key={day.dateStr}
-                  className={`min-h-[120px] max-h-[120px] border-r border-b border-gray-200 p-1.5 flex flex-col overflow-hidden ${
+                  onClick={() => setSelectedDay(day.dateStr)}
+                  className={`cursor-pointer hover:!bg-blue-50 transition min-h-[120px] max-h-[120px] border-r border-b border-gray-200 p-1.5 flex flex-col overflow-hidden ${
                     day.isCurrentMonth ? 'bg-white' : 'bg-gray-50/50 text-gray-300'
                   }`}
                 >
@@ -248,7 +259,6 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
                     {dayEvents.map((event) => (
                       <div
                         key={`${event.id}-${day.dateStr}`}
-                        onClick={() => setSelectedEvent(event)}
                         className={`px-1.5 py-0.5 text-[10px] font-medium rounded truncate cursor-pointer transition hover:opacity-80 shadow-2xs ${
                           event.type === 'BOOKING'
                             ? 'bg-blue-100 text-blue-900 border border-blue-200'
@@ -267,60 +277,56 @@ export default function CalendarView({ filterType = 'ALL' }: CalendarViewProps) 
         ))}
       </div>
 
-      {/* Modal แสดงข้อมูลเพิ่มเติมพร้อมชื่อผู้จอง */}
-      {selectedEvent && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl max-w-sm w-full p-5 shadow-lg border border-gray-100">
-            <div className="flex justify-between items-start mb-3">
-              <h3 className="text-lg font-bold text-gray-800">{selectedEvent.title}</h3>
+      {/* Modal แสดงรายการทั้งหมดของวันที่เลือก */}
+      {selectedDay && (
+        <div
+          className="fixed inset-0 bg-black/40 flex items-center justify-center z-[100] p-4"
+          onClick={() => setSelectedDay(null)}
+        >
+          <div
+            className="bg-white rounded-xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-lg border border-gray-100"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex justify-between items-center p-5 border-b border-gray-100">
+              <h3 className="text-lg font-bold text-gray-800">
+                📅 {formatThaiDate(selectedDay)} ({selectedDayEvents.length} รายการ)
+              </h3>
               <button
-                onClick={() => setSelectedEvent(null)}
+                onClick={() => setSelectedDay(null)}
                 className="text-gray-400 hover:text-gray-600 font-bold"
               >
                 ✕
               </button>
             </div>
-            
-            <div className="space-y-2 text-sm text-gray-600 border-t border-b border-gray-100 py-3 my-2">
-              <p>
-                <span className="font-semibold text-gray-700">ประเภท:</span>{' '}
-                {selectedEvent.type === 'BOOKING' ? 'จองห้องประชุม' : 'ยืมอุปกรณ์'}
-              </p>
-              <p>
-                <span className="font-semibold text-gray-700">ผู้จอง:</span>{' '}
-                {selectedEvent.details?.requesterName}
-              </p>
-              {selectedEvent.details?.department && (
-                <p>
-                  <span className="font-semibold text-gray-700">สังกัด:</span>{' '}
-                  {selectedEvent.details.department}
-                </p>
-              )}
-              {selectedEvent.details?.quantity && (
-                <p>
-                  <span className="font-semibold text-gray-700">จำนวน:</span>{' '}
-                  {selectedEvent.details.quantity} ชิ้น
-                </p>
-              )}
-              <p>
-                <span className="font-semibold text-gray-700">ช่วงเวลา:</span>{' '}
-                {selectedEvent.details?.timeInfo}
-              </p>
-              {selectedEvent.details?.purpose && (
-                <p>
-                  <span className="font-semibold text-gray-700">วัตถุประสงค์:</span>{' '}
-                  {selectedEvent.details.purpose}
-                </p>
-              )}
-            </div>
 
-            <div className="mt-4 flex justify-end">
-              <button
-                onClick={() => setSelectedEvent(null)}
-                className="px-4 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-lg"
-              >
-                ปิด
-              </button>
+            <div className="p-5 space-y-3 overflow-y-auto">
+              {selectedDayEvents.length === 0 ? (
+                <p className="text-center text-sm text-gray-400 py-6">ไม่มีรายการในวันนี้</p>
+              ) : (
+                selectedDayEvents.map((event) => (
+                  <div
+                    key={event.id}
+                    className={`rounded-lg border p-3 text-sm text-gray-600 space-y-1 ${
+                      event.type === 'BOOKING'
+                        ? 'bg-blue-50 border-blue-200'
+                        : 'bg-emerald-50 border-emerald-200'
+                    }`}
+                  >
+                    <p className="font-bold text-gray-800">{event.title}</p>
+                    <p>
+                      <span className="font-semibold">{event.type === 'BOOKING' ? 'ผู้จอง' : 'ผู้ยืม'}:</span>{' '}
+                      {event.details?.requesterName}
+                      {event.details?.department && ` (${event.details.department})`}
+                    </p>
+                    <p>⏰ {event.details?.timeInfo}</p>
+                    {event.details?.purpose && (
+                      <p>
+                        <span className="font-semibold">วัตถุประสงค์:</span> {event.details.purpose}
+                      </p>
+                    )}
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>

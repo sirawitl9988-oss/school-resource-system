@@ -11,6 +11,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true)
   const [filterType, setFilterType] = useState<'all' | 'borrow' | 'booking'>('all')
   const [selectedDate, setSelectedDate] = useState<string>('')
+  const [showList, setShowList] = useState(false)
 
   const fetchCalendarData = async () => {
     setLoading(true)
@@ -100,28 +101,39 @@ export default function Home() {
 
       {/* เมนูปุ่มกด 3 ปุ่มหลัก */}
       <div className="max-w-6xl mx-auto px-4 -mt-8 relative z-20 space-y-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-3 md:gap-6 max-w-3xl mx-auto">
           <Link
             href="/borrow"
-            className="flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-lg font-bold py-5 px-6 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-1 shadow-blue-500/20"
+            className="flex flex-col items-center justify-center text-center gap-4 min-h-[180px] md:min-h-[210px] bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-base md:text-lg font-bold py-5 px-3 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-1 shadow-blue-500/20"
           >
-            <span className="text-2xl">📦</span>
+            <svg className="w-12 h-12 md:w-14 md:h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+              <path d="M3 8l9 5 9-5" />
+              <path d="M12 13v8" />
+            </svg>
             <span>ยืมอุปกรณ์</span>
           </Link>
 
           <Link
             href="/booking"
-            className="flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-pink-500 hover:from-blue-700 hover:to-pink-600 text-white text-lg font-bold py-5 px-6 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-1 shadow-pink-500/20"
+            className="flex flex-col items-center justify-center text-center gap-4 min-h-[180px] md:min-h-[210px] bg-gradient-to-b from-blue-600 to-pink-500 hover:from-blue-700 hover:to-pink-600 text-white text-base md:text-lg font-bold py-5 px-3 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-1 shadow-pink-500/20"
           >
-            <span className="text-2xl">🏫</span>
+            <svg className="w-12 h-12 md:w-14 md:h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 21h18" />
+              <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16" />
+              <path d="M9 7h1M14 7h1M9 11h1M14 11h1" />
+              <path d="M10 21v-5h4v5" />
+            </svg>
             <span>จองห้อง</span>
           </Link>
 
           <Link
             href="/maintenance"
-            className="flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white text-lg font-bold py-5 px-6 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-1 shadow-pink-500/20"
+            className="flex flex-col items-center justify-center text-center gap-4 min-h-[180px] md:min-h-[210px] bg-gradient-to-b from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white text-base md:text-lg font-bold py-5 px-3 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-1 shadow-pink-500/20"
           >
-            <span className="text-2xl">🛠️</span>
+            <svg className="w-12 h-12 md:w-14 md:h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3 18l3 3 6.5-6.5a4 4 0 0 0 5.2-5.2l-2.6 2.6-3-3 2.6-2.6Z" />
+            </svg>
             <span>แจ้งซ่อม</span>
           </Link>
         </div>
@@ -130,21 +142,32 @@ export default function Home() {
         <CalendarView filterType={filterType === 'borrow' ? 'BORROW' : filterType === 'booking' ? 'BOOKING' : 'ALL'} />
 
         {/* ตารางการใช้งานแบบรายการการ์ด */}
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
-            <div>
+        <div
+          onClick={() => !showList && setShowList(true)}
+          className={`bg-white rounded-2xl shadow-sm border border-pink-100 p-6 ${showList ? '' : 'cursor-pointer hover:bg-pink-50 transition'}`}
+        >
+          <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 ${showList ? 'mb-6 pb-4 border-b border-gray-100' : ''}`}>
+            <button
+              type="button"
+              onClick={() => setShowList(!showList)}
+              aria-expanded={showList}
+              className="flex-1 text-left cursor-pointer"
+            >
               <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
                 <span className="text-pink-500">📋</span> รายการอนุมัติล่าสุด
+                <span className="text-sm text-pink-600 whitespace-nowrap">
+                  {showList ? '▲ พับเก็บ' : '▼ กดเพื่อดู'}
+                </span>
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">ค้นหาและกรองรายการตามวันที่หรือประเภท</p>
-            </div>
+            </button>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className={`flex-wrap items-center gap-3 ${showList ? 'flex' : 'hidden'}`}>
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="text-xs border border-gray-300 rounded-lg p-2 bg-gray-50 focus:ring-2 focus:ring-pink-500 outline-none"
+                className="text-sm font-semibold text-gray-900 [color-scheme:light] border border-gray-400 rounded-lg p-2 bg-white focus:ring-2 focus:ring-pink-500 outline-none"
               />
               {selectedDate && (
                 <button
@@ -184,7 +207,7 @@ export default function Home() {
             </div>
           </div>
 
-          {loading ? (
+          {showList && (loading ? (
             <div className="text-center py-12 text-gray-400">กำลังโหลดตารางการใช้งาน...</div>
           ) : filteredEvents.length === 0 ? (
             <div className="text-center py-12 text-gray-400">
@@ -231,7 +254,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          )}
+          ))}
         </div>
       </div>
     </main>
