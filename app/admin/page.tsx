@@ -686,7 +686,7 @@ export default function AdminDashboard() {
                   setActiveTab(notification.type)
                   setNotification(null)
                 }}
-                className="px-3 py-1 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700 transition"
+                className="whitespace-nowrap px-3 py-1 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700 transition"
               >
                 ดูรายการนี้
               </button>
@@ -958,22 +958,22 @@ export default function AdminDashboard() {
                             </td>
                             <td className="p-3 text-center">
                               {(item.status === 'PENDING' || item.status === 'รออนุมัติ') && (
-                                <span className="px-2.5 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold">
+                                <span className="px-2.5 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                   รออนุมัติ
                                 </span>
                               )}
                               {(item.status === 'APPROVED' || item.status === 'อนุมัติแล้ว') && (
-                                <span className="px-2.5 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">
+                                <span className="px-2.5 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                   อนุมัติแล้ว (กำลังยืม)
                                 </span>
                               )}
                               {(item.status === 'RETURNED' || item.status === 'คืนแล้ว') && (
-                                <span className="px-2.5 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold">
+                                <span className="px-2.5 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                   คืนแล้ว
                                 </span>
                               )}
                               {(item.status === 'REJECTED' || item.status === 'ปฏิเสธ') && (
-                                <span className="px-2.5 py-1 bg-red-100 text-red-800 rounded-full text-xs font-semibold">
+                                <span className="px-2.5 py-1 bg-red-100 text-red-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                   ปฏิเสธ
                                 </span>
                               )}
@@ -984,14 +984,14 @@ export default function AdminDashboard() {
                                   <button
                                     disabled={actionLoading === item.id}
                                     onClick={() => handleApproveBorrow(item)}
-                                    className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-xs font-medium transition disabled:opacity-50"
+                                    className="whitespace-nowrap px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-xs font-medium transition disabled:opacity-50"
                                   >
                                     อนุมัติ
                                   </button>
                                   <button
                                     disabled={actionLoading === item.id}
                                     onClick={() => handleRejectBorrow(item)}
-                                    className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition disabled:opacity-50"
+                                    className="whitespace-nowrap px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition disabled:opacity-50"
                                   >
                                     ปฏิเสธ
                                   </button>
@@ -1001,7 +1001,7 @@ export default function AdminDashboard() {
                                 <button
                                   disabled={actionLoading === item.id}
                                   onClick={() => handleReturnBorrow(item)}
-                                  className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-xs font-medium transition disabled:opacity-50"
+                                  className="whitespace-nowrap px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-xs font-medium transition disabled:opacity-50"
                                 >
                                   📦 รับคืนอุปกรณ์
                                 </button>
@@ -1137,23 +1137,23 @@ export default function AdminDashboard() {
                               </td>
                               <td className="p-3 text-center">
                                 {(item.status === 'APPROVED' || item.status === 'อนุมัติแล้ว') && expired ? (
-                                  <span className="px-2.5 py-1 bg-slate-200 text-slate-700 rounded-full text-xs font-semibold">
+                                  <span className="px-2.5 py-1 bg-slate-200 text-slate-700 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                     สิ้นสุดแล้ว
                                   </span>
                                 ) : (item.status === 'PENDING' || item.status === 'รออนุมัติ') ? (
-                                  <span className="px-2.5 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold">
+                                  <span className="px-2.5 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                     รออนุมัติ
                                   </span>
                                 ) : (item.status === 'APPROVED' || item.status === 'อนุมัติแล้ว') ? (
-                                  <span className="px-2.5 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">
+                                  <span className="px-2.5 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                     อนุมัติแล้ว
                                   </span>
                                 ) : (item.status === 'REJECTED' || item.status === 'ปฏิเสธ') ? (
-                                  <span className="px-2.5 py-1 bg-red-100 text-red-800 rounded-full text-xs font-semibold">
+                                  <span className="px-2.5 py-1 bg-red-100 text-red-800 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                     ปฏิเสธ
                                   </span>
                                 ) : (item.status === 'CANCELLED' || item.status === 'ยกเลิกแล้ว') ? (
-                                  <span className="px-2.5 py-1 bg-gray-200 text-gray-700 rounded-full text-xs font-semibold">
+                                  <span className="px-2.5 py-1 bg-gray-200 text-gray-700 rounded-full text-xs font-semibold inline-block whitespace-nowrap">
                                     ยกเลิกแล้ว
                                   </span>
                                 ) : null}
@@ -1165,14 +1165,14 @@ export default function AdminDashboard() {
                                       <button
                                         disabled={actionLoading === item.id}
                                         onClick={() => handleApproveBooking(item)}
-                                        className="px-2.5 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-xs font-medium transition disabled:opacity-50"
+                                        className="whitespace-nowrap px-2.5 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-xs font-medium transition disabled:opacity-50"
                                       >
                                         อนุมัติ
                                       </button>
                                       <button
                                         disabled={actionLoading === item.id}
                                         onClick={() => handleRejectBooking(item)}
-                                        className="px-2.5 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition disabled:opacity-50"
+                                        className="whitespace-nowrap px-2.5 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition disabled:opacity-50"
                                       >
                                         ปฏิเสธ
                                       </button>
@@ -1183,7 +1183,7 @@ export default function AdminDashboard() {
                                     <button
                                       disabled={actionLoading === item.id}
                                       onClick={() => handleCancelBooking(item)}
-                                      className="px-2.5 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-xs font-medium transition disabled:opacity-50"
+                                      className="whitespace-nowrap px-2.5 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-xs font-medium transition disabled:opacity-50"
                                       title="ยกเลิกการจองโดยไม่ส่งอีเมล"
                                     >
                                       ❌ ยกเลิก
@@ -1291,7 +1291,7 @@ export default function AdminDashboard() {
                             <td className="p-3 font-mono text-gray-400">#{item.id}</td>
                             <td className="p-3">
                               <span
-                                className={`px-2 py-1 rounded text-xs font-semibold ${
+                                className={`inline-block whitespace-nowrap px-2 py-1 rounded text-xs font-semibold ${
                                   item.type === 'EQUIPMENT'
                                     ? 'bg-blue-100 text-blue-700'
                                     : 'bg-purple-100 text-purple-700'
@@ -1319,7 +1319,7 @@ export default function AdminDashboard() {
                                   href={item.image_url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="text-xs text-blue-600 hover:underline inline-flex items-center gap-1 font-medium bg-blue-50 px-2 py-1 rounded border border-blue-200"
+                                  className="text-xs text-blue-600 hover:underline inline-flex whitespace-nowrap items-center gap-1 font-medium bg-blue-50 px-2 py-1 rounded border border-blue-200"
                                 >
                                   📷 ดูรูป
                                 </a>
@@ -1329,7 +1329,7 @@ export default function AdminDashboard() {
                             </td>
                             <td className="p-3 text-center">
                               <span
-                                className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                                className={`inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold ${
                                   item.status === 'FIXED' || item.status === 'REPLACED' || item.status === 'ซ่อมเสร็จแล้ว' || item.status === 'เปลี่ยนของใหม่'
                                     ? 'bg-green-100 text-green-800'
                                     : item.status === 'IN_PROGRESS' || item.status === 'กำลังซ่อม'
